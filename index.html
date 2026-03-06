@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Siswa</title>
+</head>
+<body>
+
+<h2>Input Data Siswa</h2>
+
+<input type="text" id="nama" placeholder="Masukkan Nama"><br><br>
+<input type="text" id="kelas" placeholder="Masukkan Kelas"><br><br>
+<input type="number" id="nilai" placeholder="Masukkan Nilai">
+<button onclick="simpan()">Simpan</button>
+
+<h2>Output</h2>
+<div id="hasil"></div>
+
+<script>
+
+const data = []
+
+function simpan() {
+    const nama = document.getElementById("nama").value
+    const kelas = document.getElementById("kelas").value
+    const nilai = Number(document.getElementById("nilai").value)
+
+    data.push({ nama, kelas, nilai })
+
+    tampil()
+
+    // reset input
+    document.getElementById("nama").value = ""
+    document.getElementById("kelas").value = ""
+    document.getElementById("nilai").value = ""
+}
+
+function tampil() {
+    const displayArea = document.getElementById("hasil")
+    displayArea.innerHTML = ""
+
+    data.forEach(baru => {
+
+        const status = baru.nilai >= 75 ? "LULUS" : "TIDAK LULUS"
+
+        let grade = ""
+        if (baru.nilai >= 90) grade = "A"
+        else if (baru.nilai >= 80) grade = "B"
+        else if (baru.nilai >= 70) grade = "C"
+        else if (baru.nilai >= 60) grade = "D"
+        else grade = "E"
+
+        displayArea.innerHTML += `
+            <p>Nama: ${baru.nama}</p>
+            <p>Kelas: ${baru.kelas}</p>
+            <p>Nilai: ${baru.nilai}</p>
+            <p>Status: ${status}</p>
+            <p>Grade: ${grade}</p>
+            <hr>
+        `
+    })
+}
+
+</script>
+
+</body>
+</html>
